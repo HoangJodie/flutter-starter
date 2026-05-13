@@ -22,7 +22,7 @@ class MyApp extends StatefulWidget {
 }
 
 class MyAppState extends State<MyApp> with WidgetsBindingObserver {
-  late final IAuthUseCase _authUseCase = GetIt.I<IAuthUseCase>();
+  //late final IAuthUseCase _authUseCase = GetIt.I<IAuthUseCase>();
 
   @override
   void initState() {

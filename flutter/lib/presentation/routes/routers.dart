@@ -1,4 +1,6 @@
 import 'package:flutter_demo/presentation/screens/auth/login_page.dart';
+import 'package:flutter_demo/presentation/screens/products/products_page.dart';
+import 'package:flutter_demo/presentation/screens/profile/profile_page.dart';
 import 'package:flutter_demo/presentation/screens/test/test_page.dart';
 import 'package:flutter/material.dart';
 
@@ -7,13 +9,19 @@ abstract class AppRouter {
   static const String loginRoute = '/login';
   static const String plashRoute = '/plash';
   static const String dashboardRoute = '/dashboard';
+  static const String productsRoute = '/products';
+  static const String profileRoute = '/profile';
   static const String testRoute = '/test';
 
-  static final RouteObserver<ModalRoute> routeObserver = RouteObserver<ModalRoute>();
-  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  static final RouteObserver<ModalRoute> routeObserver =
+      RouteObserver<ModalRoute>();
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
 
   static Map<String, Widget Function(BuildContext)> routes = {
-    initialRoute: (context) => const TestPage(),
+    initialRoute: (context) => const LoginPage(),
+    productsRoute: (context) => const ProductsPage(),
+    profileRoute: (context) => const ProfilePage(),
     testRoute: (context) => const TestPage(),
   };
 
@@ -26,11 +34,26 @@ abstract class AppRouter {
             return LoginPage();
           },
         );
+      case AppRouter.productsRoute:
+        return MaterialPageRoute<dynamic>(
+          builder: (context) {
+            return const ProductsPage();
+          },
+        );
+      case AppRouter.profileRoute:
+        return MaterialPageRoute<dynamic>(
+          builder: (context) {
+            return const ProfilePage();
+          },
+        );
       default:
         return MaterialPageRoute(
-          builder: (_) => Scaffold(
-            body: Center(child: Text('No route defined for ${settings.name}')),
-          ),
+          builder:
+              (_) => Scaffold(
+                body: Center(
+                  child: Text('No route defined for ${settings.name}'),
+                ),
+              ),
         );
     }
   }

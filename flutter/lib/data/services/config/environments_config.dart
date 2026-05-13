@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '/data/services/config/api_config.dart';
@@ -23,12 +24,21 @@ class F {
   static Environments env = Environments.dev;
 
   static Future<void> checkEnvironment() async {
-    /// Check package name to know dev or prod.
-    // final packageInfo = await PackageInfo.fromPlatform();
-    // final packageName = packageInfo.packageName;
+    String flavor = 'prod';
 
-    String flavor = await const MethodChannel('flavor')
-        .invokeMethod<String>('getFlavor') ?? "prod"; // prod as default
+    try {
+      flavor =
+          await const MethodChannel(
+            'flavor',
+          ).invokeMethod<String>('getFlavor') ??
+          'prod';
+    } on MissingPluginException {
+      final packageInfo = await PackageInfo.fromPlatform();
+      flavor = packageInfo.packageName;
+    } catch (_) {
+      flavor = 'prod';
+    }
+
     env = detectEnv(flavor);
   }
 
@@ -39,7 +49,13 @@ class F {
 
   static Future<void> loadEnv() async {
     await checkEnvironment();
-    final _ = await dotenv.load(fileName: env.fileName);
+
+    try {
+      await dotenv.load(fileName: env.fileName);
+    } catch (error) {
+      debugPrint('Could not load env file ${env.fileName}: $error');
+    }
+
     APIConfig.baseApiUrl = dotenv.env['BASE_API_URL'] ?? '';
     APIConfig.baseGraphQLApiUrl = dotenv.env['BASE_GRAPHQL_API_URL'] ?? '';
     APIConfig.baseUrlBrowser = dotenv.env['BASE_URL_BROWSER'] ?? '';

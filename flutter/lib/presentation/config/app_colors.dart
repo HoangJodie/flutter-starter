@@ -39,6 +39,7 @@ class AppColors {
   static const appBarBackgroundColor = Color(0xFF070042);
 
   static const blue = Color(0xFF0063F5);
+  static const cyan = Color(0xFF00F0F0);
   static const textColor = Color(0xFF343A40);
   static const textColorLight = Color(0xFFFFFFFF);
 
@@ -48,7 +49,12 @@ class AppColors {
 
   static const overlapBackground = Color(0x80343A40);
 
-  static const activeTabColor = Color.fromRGBO(10, 18, 191, 1); // Color(0x0A12BF00);
+  static const activeTabColor = Color.fromRGBO(
+    10,
+    18,
+    191,
+    1,
+  ); // Color(0x0A12BF00);
   static const tabColor = Color.fromRGBO(10, 18, 191, 0.39);
   static const borderColor = Color(0xFF797979);
 
@@ -62,7 +68,6 @@ class AppColors {
   static const bgSnackBarRed = Color(0xFFFFEBEE);
   static const borderSnackBarRed = Color(0xFFD90429);
   static const snackBarTextColor = Color(0xff333333);
-
 
   static const light = Color(0xffccccd3);
   static const lightMedium = Color(0xFF9999a7);
@@ -80,16 +85,40 @@ class AppColors {
   static const weightChartColor3 = Color(0xff130076);
 
   /// Outlines a text using shadows.
-  static List<Shadow> outlinedText({double strokeWidth = 1, Color strokeColor = Colors.black, int precision = 3}) {
+  static List<Shadow> outlinedText({
+    double strokeWidth = 1,
+    Color strokeColor = Colors.black,
+    int precision = 3,
+  }) {
     Set<Shadow> result = HashSet();
     for (int x = 1; x < strokeWidth + precision; x++) {
-      for(int y = 1; y < strokeWidth + precision; y++) {
+      for (int y = 1; y < strokeWidth + precision; y++) {
         double offsetX = x.toDouble();
         double offsetY = y.toDouble();
-        result.add(Shadow(offset: Offset(-strokeWidth / offsetX, -strokeWidth / offsetY), color: strokeColor));
-        result.add(Shadow(offset: Offset(-strokeWidth / offsetX, strokeWidth / offsetY), color: strokeColor));
-        result.add(Shadow(offset: Offset(strokeWidth / offsetX, -strokeWidth / offsetY), color: strokeColor));
-        result.add(Shadow(offset: Offset(strokeWidth / offsetX, strokeWidth / offsetY), color: strokeColor));
+        result.add(
+          Shadow(
+            offset: Offset(-strokeWidth / offsetX, -strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
+        result.add(
+          Shadow(
+            offset: Offset(-strokeWidth / offsetX, strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
+        result.add(
+          Shadow(
+            offset: Offset(strokeWidth / offsetX, -strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
+        result.add(
+          Shadow(
+            offset: Offset(strokeWidth / offsetX, strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
       }
     }
     return result.toList();
@@ -100,18 +129,21 @@ class AppColors {
 
     final hsl = HSLColor.fromColor(color);
     final hslDark = hsl.withLightness(
-      (darker ? (hsl.lightness - value) : (hsl.lightness + value))
-          .clamp(0.0, 1.0),
+      (darker ? (hsl.lightness - value) : (hsl.lightness + value)).clamp(
+        0.0,
+        1.0,
+      ),
     );
 
     return hslDark.toColor();
   }
-
 }
 
 Color hexToColor(String hex) {
-  assert(RegExp(r'^#([0-9a-fA-F]{6})|([0-9a-fA-F]{8})$').hasMatch(hex),
-  'hex color must be #rrggbb or #rrggbbaa');
+  assert(
+    RegExp(r'^#([0-9a-fA-F]{6})|([0-9a-fA-F]{8})$').hasMatch(hex),
+    'hex color must be #rrggbb or #rrggbbaa',
+  );
 
   return Color(
     int.parse(hex.substring(1), radix: 16) +
