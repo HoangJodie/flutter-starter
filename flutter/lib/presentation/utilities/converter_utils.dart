@@ -2,29 +2,31 @@ import 'dart:convert';
 
 class ConverterUtils {
   static double getValueFromString(String? value) {
-    if(value == null || value.isEmpty == true) {
+    if (value == null || value.isEmpty == true) {
       return 0;
     }
     return double.parse(value);
   }
 
   static int? parseIntOrNullFromString(String? value) {
-    if(value == null || value.isEmpty == true) {
+    if (value == null || value.isEmpty == true) {
       return null;
     }
     return int.tryParse(value);
   }
 
-
   static String average(String? _total, String? _count) {
     double count = getValueFromString(_count);
-    if(count == 0) {
+    if (count == 0) {
       return "0";
     }
     return (getValueFromString(_total) / count).toStringAsFixed(2);
   }
 
-  static String getTotalPayment(String? _sumOfAnimalValue, String? _sumOfLotChargeValue) {
+  static String getTotalPayment(
+    String? _sumOfAnimalValue,
+    String? _sumOfLotChargeValue,
+  ) {
     double sumOfAnimalValue = getValueFromString(_sumOfAnimalValue);
     double sumOfLotChargeValue = getValueFromString(_sumOfLotChargeValue);
     return (sumOfAnimalValue - sumOfLotChargeValue).toStringAsFixed(2);

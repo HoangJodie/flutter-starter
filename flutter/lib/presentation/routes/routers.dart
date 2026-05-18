@@ -1,4 +1,5 @@
 import 'package:flutter_demo/presentation/screens/auth/login_page.dart';
+import 'package:flutter_demo/presentation/screens/products/product_detail_page.dart';
 import 'package:flutter_demo/presentation/screens/products/products_page.dart';
 import 'package:flutter_demo/presentation/screens/profile/profile_page.dart';
 import 'package:flutter_demo/presentation/screens/test/test_page.dart';
@@ -10,6 +11,7 @@ abstract class AppRouter {
   static const String plashRoute = '/plash';
   static const String dashboardRoute = '/dashboard';
   static const String productsRoute = '/products';
+  static const String productDetailRoute = '/product-detail';
   static const String profileRoute = '/profile';
   static const String testRoute = '/test';
 
@@ -38,6 +40,13 @@ abstract class AppRouter {
         return MaterialPageRoute<dynamic>(
           builder: (context) {
             return const ProductsPage();
+          },
+        );
+      case AppRouter.productDetailRoute:
+        final productId = settings.arguments as int? ?? 0;
+        return MaterialPageRoute<dynamic>(
+          builder: (context) {
+            return ProductDetailPage(productId: productId);
           },
         );
       case AppRouter.profileRoute:

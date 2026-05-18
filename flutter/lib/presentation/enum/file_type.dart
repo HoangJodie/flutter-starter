@@ -1,4 +1,1 @@
-enum FileType {
-  pdf,
-  csv,
-}
+enum FileType { pdf, csv }

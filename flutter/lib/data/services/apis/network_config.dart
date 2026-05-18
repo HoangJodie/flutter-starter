@@ -4,7 +4,6 @@ import 'package:flutter_demo/networking/restful/network_config.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:injectable/injectable.dart';
 
-
 class ApiKeys {
   static const defaultConnectTimeout = Duration.millisecondsPerMinute;
   static const defaultReceiveTimeout = Duration.millisecondsPerMinute;
@@ -33,7 +32,7 @@ class Config {
     defaultReceiveTimeout: ApiKeys.defaultReceiveTimeout,
     headers: {
       ApiKeys.contentTypeKey: ApiKeys.contentTypeValue,
-      ApiKeys.authorizationKey: '${ApiKeys.previTokenStype} token'
+      ApiKeys.authorizationKey: '${ApiKeys.previTokenStype} token',
     },
     unAuthorizationCodes: ApiKeys.unAuthorizationCodes,
     shaFingerprints: [dotenv.env['FINGER_PRINT_SHA256'] ?? ''],
@@ -43,6 +42,6 @@ class Config {
   );
 
   GraphqlConfig configGraphQL = GraphqlConfig(
-    baseUrl: APIConfig.baseGraphQLApiUrl
+    baseUrl: APIConfig.baseGraphQLApiUrl,
   );
 }

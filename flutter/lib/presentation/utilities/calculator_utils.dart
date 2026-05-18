@@ -13,7 +13,8 @@ class CalculatorUtils {
     //300000 milliseconds is a buffer to avoid boundary testing
     //300000 mils = 5 minutes
     // print("====> ${DateTime.now().millisecondsSinceEpoch >= tokenExpiredTime - convertMinuteToMils(29)}");
-    return DateTime.now().millisecondsSinceEpoch >= tokenExpiredTime - convertMinuteToMils(5);
+    return DateTime.now().millisecondsSinceEpoch >=
+        tokenExpiredTime - convertMinuteToMils(5);
   }
 
   static convertMinuteToMils(int minutes) {
@@ -32,17 +33,15 @@ class CalculatorUtils {
   static void startAnyway(VoidCallback? onInactivateCallback) {
     var hasShownPopup = false;
 
-    _timer = Timer.periodic(
-      const Duration(seconds: 1), (Timer timer) {
-        if (kDebugMode) {
-          print(globals.lastInteractiveTime);
-        }
-        if (isSessionTimeout() && !hasShownPopup) {
-          onInactivateCallback?.call();
-          hasShownPopup = true;
-        }
-      },
-    );
+    _timer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
+      if (kDebugMode) {
+        print(globals.lastInteractiveTime);
+      }
+      if (isSessionTimeout() && !hasShownPopup) {
+        onInactivateCallback?.call();
+        hasShownPopup = true;
+      }
+    });
   }
 
   static void destroyTimer() {

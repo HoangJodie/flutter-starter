@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ApplicationProtectorWidget extends StatefulWidget {
-  const ApplicationProtectorWidget({
-    Key? key,
-    required this.child,
-  }) : super(key: key);
+  const ApplicationProtectorWidget({Key? key, required this.child})
+    : super(key: key);
 
   final Widget? child;
 
@@ -61,10 +59,14 @@ class _ApplicationProtectorWidgetState extends State<ApplicationProtectorWidget>
 
   Widget _buildProtectView() {
     return const Center(
-        child: Text(
-      'Abplivestock',
-      style: TextStyle(
-          fontSize: 34, fontWeight: FontWeight.w700, color: Colors.black),
-    ));
+      child: Text(
+        'Abplivestock',
+        style: TextStyle(
+          fontSize: 34,
+          fontWeight: FontWeight.w700,
+          color: Colors.black,
+        ),
+      ),
+    );
   }
 }

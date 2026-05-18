@@ -1,5 +1,1 @@
-enum BiometricType {
-  none,
-  fingerprint,
-  face
-}
+enum BiometricType { none, fingerprint, face }

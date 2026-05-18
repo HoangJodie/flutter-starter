@@ -18,19 +18,14 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
   ) async {
     emit(ProductLoadingState());
 
-    final Result<List<ProductEntity>, ApiError> result = 
-      await productUseCase.getProducts(
-        name: event.name,
-        priceUnit: event.priceUnit,
-      );
+    final Result<List<ProductEntity>, ApiError> result = await productUseCase
+        .getProducts(name: event.name, priceUnit: event.priceUnit);
 
     if (result is Success<List<ProductEntity>, ApiError>) {
       final products = result.value;
       emit(ProductSuccessState(products: products));
     } else if (result is Failure<List<ProductEntity>, ApiError>) {
-      emit(ProductFailureState(
-        errorMessage: result.exception.errorCode,
-      ));
+      emit(ProductFailureState(errorMessage: result.exception.errorCode));
     }
   }
 }

@@ -6,7 +6,6 @@ class Formats {
   static const String dateFormatShort = "dd MMM";
   static final london = getLocation('Europe/London');
 
-
   static String formatNumberDecimal(double? number) {
     if (number != null) {
       final formatter = NumberFormat("#,##0.00");
@@ -28,11 +27,16 @@ class Formats {
   static int getTimestampFromDateTimeString(String? dateStr) {
     var values = dateStr?.split("/");
     values ??= ["2023", "1", "1"];
-    if(values[0].length < 4) {
+    if (values[0].length < 4) {
       values = [values[2], values[1], values[0]];
     }
     // setLocalLocation(london);
-    var londonTime = TZDateTime(london, int.parse(values[0]), int.parse(values[1]), int.parse(values[2]));
+    var londonTime = TZDateTime(
+      london,
+      int.parse(values[0]),
+      int.parse(values[1]),
+      int.parse(values[2]),
+    );
 
     var timeStamp = londonTime.millisecondsSinceEpoch;
     return timeStamp;
@@ -41,27 +45,43 @@ class Formats {
   static int getEoDTimestampFromDateTimeString(String? dateStr) {
     var values = dateStr?.split("/");
     values ??= ["2023", "1", "1"];
-    if(values[0].length < 4) {
+    if (values[0].length < 4) {
       values = [values[2], values[1], values[0]];
     }
     // setLocalLocation(london);
-    var londonTime = TZDateTime(london, int.parse(values[0]), int.parse(values[1]), int.parse(values[2]), 23, 59, 59);
+    var londonTime = TZDateTime(
+      london,
+      int.parse(values[0]),
+      int.parse(values[1]),
+      int.parse(values[2]),
+      23,
+      59,
+      59,
+    );
 
     var timeStamp = londonTime.millisecondsSinceEpoch;
     return timeStamp;
   }
 
-
-  static DateTime getDateTimeInLondon(int year, int month, int day) => TZDateTime(london, year, month, day);
+  static DateTime getDateTimeInLondon(int year, int month, int day) =>
+      TZDateTime(london, year, month, day);
 
   // https://api.dart.dev/stable/3.1.5/dart-core/DateTime/weekday.html
   static DateTime mostRecentWeekday(DateTime date, int weekday) =>
-      getDateTimeInLondon(date.year, date.month, date.day - (date.weekday - weekday));
+      getDateTimeInLondon(
+        date.year,
+        date.month,
+        date.day - (date.weekday - weekday),
+      );
 
   static DateTime get currentLondonTimeNow => TZDateTime.now(london);
-  static DateTime currentLondonTimeFromTimeStamp(int timeStamp) => TZDateTime.fromMillisecondsSinceEpoch(london, timeStamp);
+  static DateTime currentLondonTimeFromTimeStamp(int timeStamp) =>
+      TZDateTime.fromMillisecondsSinceEpoch(london, timeStamp);
 
-  static String getMostRecentWordByTimeDelta(DateTime currentTime, int pastTimeStamp) {
+  static String getMostRecentWordByTimeDelta(
+    DateTime currentTime,
+    int pastTimeStamp,
+  ) {
     final pastTimeInLondon = currentLondonTimeFromTimeStamp(pastTimeStamp);
     final duration = currentTime.difference(pastTimeInLondon);
 

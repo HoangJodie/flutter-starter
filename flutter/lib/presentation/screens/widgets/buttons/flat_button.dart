@@ -17,14 +17,33 @@ class FlatButton extends StatelessWidget {
   EdgeInsetsGeometry? padding;
   bool isSizedFit;
   bool enabled;
-  FlatButton(this.title, {this.foregroundColor, this.backgroundColor, this.disabledBackgroundColor, this.onPressed, this.isWrapWidth = false, this.borderRadius = 10, this.titleSize = 15, this.isBold = false, this.leadingIcon, this.tailingIcon, this.isSizedFit = false, this.enabled = true, this.padding, super.key});
+  FlatButton(
+    this.title, {
+    this.foregroundColor,
+    this.backgroundColor,
+    this.disabledBackgroundColor,
+    this.onPressed,
+    this.isWrapWidth = false,
+    this.borderRadius = 10,
+    this.titleSize = 15,
+    this.isBold = false,
+    this.leadingIcon,
+    this.tailingIcon,
+    this.isSizedFit = false,
+    this.enabled = true,
+    this.padding,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
-    if(isWrapWidth) {
+    if (isWrapWidth) {
       return Container(
         decoration: BoxDecoration(
-          color: backgroundColor != null ? (enabled ? backgroundColor : disabledBackgroundColor) : AppColors.blue,
+          color:
+              backgroundColor != null
+                  ? (enabled ? backgroundColor : disabledBackgroundColor)
+                  : AppColors.blue,
           borderRadius: BorderRadius.circular(borderRadius),
         ),
         child: TextButton(
@@ -34,28 +53,29 @@ class FlatButton extends StatelessWidget {
             // minimumSize: Size.zero,
             tapTargetSize: isSizedFit ? MaterialTapTargetSize.shrinkWrap : null,
             textStyle: TextStyle(
-                fontSize: titleSize,
-                fontWeight: isBold ? FontWeight.bold : null,
-                fontFamily: 'Ubuntu'
+              fontSize: titleSize,
+              fontWeight: isBold ? FontWeight.bold : null,
+              fontFamily: 'Ubuntu',
             ),
           ),
           onPressed: (onPressed != null && enabled) ? onPressed : () {},
-          child: (leadingIcon != null || tailingIcon != null) ? Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (leadingIcon != null)
-                ...[
-                  leadingIcon!,
-                  const SizedBox(width: 5,),
-                ],
-              Text(title),
-              if (tailingIcon != null)
-                ...[
-                  const SizedBox(width: 5,),
-                  tailingIcon!
-                ]
-            ],
-          ) : Text(title),
+          child:
+              (leadingIcon != null || tailingIcon != null)
+                  ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (leadingIcon != null) ...[
+                        leadingIcon!,
+                        const SizedBox(width: 5),
+                      ],
+                      Text(title),
+                      if (tailingIcon != null) ...[
+                        const SizedBox(width: 5),
+                        tailingIcon!,
+                      ],
+                    ],
+                  )
+                  : Text(title),
         ),
       );
     } else {
@@ -70,23 +90,25 @@ class FlatButton extends StatelessWidget {
             foregroundColor: foregroundColor ?? AppColors.white,
             padding: const EdgeInsets.all(15.0),
             textStyle: TextStyle(
-                fontSize: titleSize,
-                fontWeight: isBold ? FontWeight.bold : null,
-                fontFamily: 'Ubuntu'
-            )
+              fontSize: titleSize,
+              fontWeight: isBold ? FontWeight.bold : null,
+              fontFamily: 'Ubuntu',
+            ),
           ),
           onPressed: onPressed ?? () {},
-          child: leadingIcon != null ? Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              leadingIcon!,
-              const SizedBox(width: 10,),
-              Text(title)
-            ],
-          ) : Text(title),
+          child:
+              leadingIcon != null
+                  ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      leadingIcon!,
+                      const SizedBox(width: 10),
+                      Text(title),
+                    ],
+                  )
+                  : Text(title),
         ),
       );
     }
   }
-
 }

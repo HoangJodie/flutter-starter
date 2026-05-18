@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_demo/data/data_sources/product_datasource.dart';
 import 'package:flutter_demo/data/repositories/product_repository.dart';
+import 'package:flutter_demo/domain/entities/products/product.dart';
 import 'package:flutter_demo/domain/mapper/products/product_mapper.dart';
 import 'package:flutter_demo/domain/usecases/product_usecase.dart';
 import 'package:flutter_demo/presentation/config/app_colors.dart';
@@ -12,10 +13,13 @@ import 'package:flutter_demo/presentation/screens/products/bloc/product_bloc.dar
 import 'package:flutter_demo/presentation/screens/products/bloc/product_event.dart';
 import 'package:flutter_demo/presentation/screens/products/bloc/product_state.dart';
 import 'package:flutter_demo/presentation/screens/widgets/bottom_nav_bar.dart';
-import 'package:flutter_demo/presentation/screens/widgets/products/product_card.dart';
+import 'package:flutter_demo/presentation/screens/widgets/products/products_app_bar_icon.dart';
+import 'package:flutter_demo/presentation/screens/widgets/products/products_body.dart';
 
 class ProductsPage extends StatefulWidget {
-  const ProductsPage({super.key});
+  final ProductBloc? productBloc;
+
+  const ProductsPage({super.key, this.productBloc});
 
   @override
   State<ProductsPage> createState() => _ProductsPageState();
@@ -23,6 +27,8 @@ class ProductsPage extends StatefulWidget {
 
 class _ProductsPageState extends State<ProductsPage> {
   final TextEditingController _searchController = TextEditingController();
+  late final ProductBloc _productBloc;
+  late final bool _ownsProductBloc;
   final List<String> categories = [
     'All Items',
     'Electronics',
@@ -34,13 +40,32 @@ class _ProductsPageState extends State<ProductsPage> {
   String? selectedPriceUnit;
 
   @override
+  void initState() {
+    super.initState();
+    _ownsProductBloc = widget.productBloc == null;
+    _productBloc =
+        widget.productBloc ??
+        (ProductBloc(
+          productUseCase: ProductUseCase(
+            repository: ProductRepository(
+              productDataSource: ProductDataSource(),
+              mapper: ProductMapper(),
+            ),
+          ),
+        )..add(FetchProductsEvent(name: null, priceUnit: null)));
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
+    if (_ownsProductBloc) {
+      _productBloc.close();
+    }
     super.dispose();
   }
 
   void _fetchProducts(BuildContext context) {
-    context.read<ProductBloc>().add(
+    _productBloc.add(
       FetchProductsEvent(
         name: _searchController.text.isEmpty ? null : _searchController.text,
         priceUnit: selectedPriceUnit,
@@ -67,264 +92,95 @@ class _ProductsPageState extends State<ProductsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ProductBloc>(
-      create:
-          (context) => ProductBloc(
-            productUseCase: ProductUseCase(
-              repository: ProductRepository(
-                productDataSource: ProductDataSource(),
-                mapper: ProductMapper(),
-              ),
-            ),
-          )..add(FetchProductsEvent(name: null, priceUnit: null)),
-      child: Scaffold(
+    final child = Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: AppBar(
         backgroundColor: AppColors.white,
-        appBar: AppBar(
-          backgroundColor: AppColors.white,
-          systemOverlayStyle: const SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            statusBarIconBrightness: Brightness.dark,
-          ),
-          title: const Text(
-            'Discover',
-            style: TextStyle(
-              color: AppColors.textColor,
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          centerTitle: false,
-          elevation: 0,
-          actions: [
-            _buildAppBarIcon(Icons.notifications_none),
-            const SizedBox(width: 12),
-            _buildAppBarIcon(Icons.shopping_cart_outlined),
-            const SizedBox(width: 12),
-          ],
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.dark,
         ),
-        body: BlocListener<ProductBloc, ProductState>(
-          listener: _onProductsListener,
-          child: _buildBody(),
+        title: const Text(
+          'Discover',
+          style: TextStyle(
+            color: AppColors.textColor,
+            fontSize: 24,
+            fontWeight: FontWeight.w700,
+          ),
         ),
-        bottomNavigationBar: BottomNavBar(
-          selectedIndex: selectedNavIndex,
-          onTap: (index) {
+        centerTitle: false,
+        elevation: 0,
+        actions: [
+          ProductsAppBarIcon(iconData: Icons.notifications_none),
+          const SizedBox(width: 12),
+          ProductsAppBarIcon(iconData: Icons.shopping_cart_outlined),
+          const SizedBox(width: 12),
+        ],
+      ),
+      body: BlocListener<ProductBloc, ProductState>(
+        listener: _onProductsListener,
+        child: ProductsBody(
+          searchController: _searchController,
+          categories: categories,
+          selectedCategoryIndex: selectedCategoryIndex,
+          onSearchChanged: (_) => _fetchProducts(context),
+          onCategorySelected: (index) {
             setState(() {
-              selectedNavIndex = index;
+              selectedCategoryIndex = index;
+              selectedPriceUnit = null;
             });
-            if (index == 3) {
-              Navigator.of(context).pushNamed(AppRouter.profileRoute);
-            }
+            _fetchProducts(context);
           },
+          onRetry: () => _fetchProducts(context),
+          onProductTap: _openProductDetail,
+          onAddToCart: _showProductAddedToCart,
+          onFavoriteChanged: _showFavoriteChanged,
         ),
       ),
-    );
-  }
-
-  Widget _buildAppBarIcon(IconData iconData) {
-    return Container(
-      margin: const EdgeInsets.only(top: 10, bottom: 10),
-      decoration: BoxDecoration(
-        color: AppColors.lightGrey,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: IconButton(
-        icon: Icon(iconData, color: AppColors.textColor),
-        onPressed: () {},
-      ),
-    );
-  }
-
-  Widget _buildBody() {
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 8),
-              _buildSearchBar(),
-              const SizedBox(height: 22),
-              _buildCategoryTabs(),
-              const SizedBox(height: 22),
-              _buildProductsGrid(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSearchBar() {
-    return Builder(
-      builder:
-          (context) => Container(
-            decoration: BoxDecoration(
-              color: AppColors.lightGrey,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: TextField(
-              controller: _searchController,
-              onChanged: (_) => _fetchProducts(context),
-              decoration: InputDecoration(
-                hintText: 'Search products, brands...',
-                hintStyle: const TextStyle(color: AppColors.paleSky),
-                prefixIcon: const Icon(Icons.search, color: AppColors.paleSky),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 16,
-                  horizontal: 16,
-                ),
-              ),
-            ),
-          ),
-    );
-  }
-
-  Widget _buildCategoryTabs() {
-    return SizedBox(
-      height: 42,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        itemCount: categories.length,
-        itemBuilder: (context, index) {
-          final isSelected = selectedCategoryIndex == index;
-          return Padding(
-            padding: EdgeInsets.only(
-              right: index == categories.length - 1 ? 0 : 10,
-            ),
-            child: GestureDetector(
-              onTap: () {
-                setState(() {
-                  selectedCategoryIndex = index;
-                  selectedPriceUnit = null;
-                });
-                _fetchProducts(context);
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 11,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected ? AppColors.cyan : AppColors.lightGrey,
-                  borderRadius: BorderRadius.circular(22),
-                ),
-                child: Text(
-                  categories[index],
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: isSelected ? AppColors.white : AppColors.textColor,
-                  ),
-                ),
-              ),
-            ),
-          );
+      bottomNavigationBar: BottomNavBar(
+        selectedIndex: selectedNavIndex,
+        onTap: (index) {
+          setState(() {
+            selectedNavIndex = index;
+          });
+          if (index == 3) {
+            Navigator.of(context).pushNamed(AppRouter.profileRoute);
+          }
         },
       ),
     );
+
+    return BlocProvider<ProductBloc>.value(
+      value: _productBloc,
+      child: child,
+    );
   }
 
-  Widget _buildProductsGrid() {
-    return BlocBuilder<ProductBloc, ProductState>(
-      builder: (context, state) {
-        if (state is ProductInitialState) {
-          return const SizedBox.shrink();
-        }
+  void _openProductDetail(ProductEntity product) {
+    Navigator.of(
+      context,
+    ).pushNamed(AppRouter.productDetailRoute, arguments: product.id);
+  }
 
-        if (state is ProductLoadingState) {
-          return const SizedBox(
-            height: 200,
-            child: Center(
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(AppColors.cyan),
-              ),
-            ),
-          );
-        }
+  void _showProductAddedToCart(ProductEntity product) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('${product.name} added to cart'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
 
-        if (state is ProductSuccessState) {
-          if (state.products.isEmpty) {
-            return const SizedBox(
-              height: 200,
-              child: Center(child: Text('No products found')),
-            );
-          }
-
-          return GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 16,
-              childAspectRatio: 0.75,
-            ),
-            itemCount: state.products.length,
-            itemBuilder: (context, index) {
-              final product = state.products[index];
-              return ProductCard(
-                product: product,
-                onAddToCart: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('${product.name} added to cart'),
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
-                },
-                onFavoriteChanged: (isFavorited) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        isFavorited
-                            ? '${product.name} added to favorites'
-                            : '${product.name} removed from favorites',
-                      ),
-                      duration: const Duration(seconds: 2),
-                    ),
-                  );
-                },
-              );
-            },
-          );
-        }
-
-        if (state is ProductFailureState) {
-          return SizedBox(
-            height: 200,
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Icons.error_outline,
-                    size: 48,
-                    color: AppColors.red,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Error: ${state.errorMessage}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: AppColors.textColor),
-                  ),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: () => _fetchProducts(context),
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }
-
-        return const SizedBox.shrink();
-      },
+  void _showFavoriteChanged(ProductEntity product, bool isFavorited) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          isFavorited
+              ? '${product.name} added to favorites'
+              : '${product.name} removed from favorites',
+        ),
+        duration: const Duration(seconds: 2),
+      ),
     );
   }
 }

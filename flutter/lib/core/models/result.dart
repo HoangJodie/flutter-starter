@@ -15,5 +15,14 @@ final class Failure<T, E> extends Result<T, E> {
 
 class ApiError {
   final String errorCode;
-  ApiError(this.errorCode);
+  const ApiError(this.errorCode);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is ApiError && other.errorCode == errorCode;
+  }
+
+  @override
+  int get hashCode => errorCode.hashCode;
 }

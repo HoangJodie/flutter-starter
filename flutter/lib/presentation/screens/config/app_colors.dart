@@ -35,16 +35,40 @@ class AppColors {
   static const transparent = Colors.transparent;
 
   /// Outlines a text using shadows.
-  static List<Shadow> outlinedText({double strokeWidth = 1, Color strokeColor = Colors.black, int precision = 3}) {
+  static List<Shadow> outlinedText({
+    double strokeWidth = 1,
+    Color strokeColor = Colors.black,
+    int precision = 3,
+  }) {
     Set<Shadow> result = HashSet();
     for (int x = 1; x < strokeWidth + precision; x++) {
-      for(int y = 1; y < strokeWidth + precision; y++) {
+      for (int y = 1; y < strokeWidth + precision; y++) {
         double offsetX = x.toDouble();
         double offsetY = y.toDouble();
-        result.add(Shadow(offset: Offset(-strokeWidth / offsetX, -strokeWidth / offsetY), color: strokeColor));
-        result.add(Shadow(offset: Offset(-strokeWidth / offsetX, strokeWidth / offsetY), color: strokeColor));
-        result.add(Shadow(offset: Offset(strokeWidth / offsetX, -strokeWidth / offsetY), color: strokeColor));
-        result.add(Shadow(offset: Offset(strokeWidth / offsetX, strokeWidth / offsetY), color: strokeColor));
+        result.add(
+          Shadow(
+            offset: Offset(-strokeWidth / offsetX, -strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
+        result.add(
+          Shadow(
+            offset: Offset(-strokeWidth / offsetX, strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
+        result.add(
+          Shadow(
+            offset: Offset(strokeWidth / offsetX, -strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
+        result.add(
+          Shadow(
+            offset: Offset(strokeWidth / offsetX, strokeWidth / offsetY),
+            color: strokeColor,
+          ),
+        );
       }
     }
     return result.toList();
@@ -55,18 +79,21 @@ class AppColors {
 
     final hsl = HSLColor.fromColor(color);
     final hslDark = hsl.withLightness(
-      (darker ? (hsl.lightness - value) : (hsl.lightness + value))
-          .clamp(0.0, 1.0),
+      (darker ? (hsl.lightness - value) : (hsl.lightness + value)).clamp(
+        0.0,
+        1.0,
+      ),
     );
 
     return hslDark.toColor();
   }
-
 }
 
 Color hexToColor(String hex) {
-  assert(RegExp(r'^#([0-9a-fA-F]{6})|([0-9a-fA-F]{8})$').hasMatch(hex),
-  'hex color must be #rrggbb or #rrggbbaa');
+  assert(
+    RegExp(r'^#([0-9a-fA-F]{6})|([0-9a-fA-F]{8})$').hasMatch(hex),
+    'hex color must be #rrggbb or #rrggbbaa',
+  );
 
   return Color(
     int.parse(hex.substring(1), radix: 16) +

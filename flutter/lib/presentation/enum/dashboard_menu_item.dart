@@ -1,6 +1,4 @@
-enum DashboardMenuItem {
-  settings
-}
+enum DashboardMenuItem { settings }
 
 extension GridMenuPageEnumX on DashboardMenuItem {
   String get routingName {

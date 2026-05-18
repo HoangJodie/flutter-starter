@@ -15,6 +15,9 @@ class APIConfig {
       '/personal/api/Asset/download-mydocument?documentId=$documentId';
   static const String uploadDocument = '/personal/api/Asset/upload-mydocument';
   static const String getProducts = '/product/';
+  static String getProductById(int productId) => '/product/$productId';
+  static String getProductReviews(int productId) =>
+      '/product/$productId/review';
   static const String getCurrentUserProfile = '/user/';
 
   // Other api

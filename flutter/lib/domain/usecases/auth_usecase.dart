@@ -8,16 +8,13 @@ abstract class IAuthUseCase {
 
 @Injectable(as: IAuthUseCase)
 class AuthUseCase extends IAuthUseCase {
-
   final IAuthRepository _authRepo;
 
   AuthUseCase(this._authRepo);
 
   @override
-  void setSecretKey(String secretKey) =>
-      _authRepo.setSecretKey(secretKey);
+  void setSecretKey(String secretKey) => _authRepo.setSecretKey(secretKey);
 
   @override
-  Future<String?> getSecretKey() =>
-      _authRepo.getSecretKey();
+  Future<String?> getSecretKey() => _authRepo.getSecretKey();
 }

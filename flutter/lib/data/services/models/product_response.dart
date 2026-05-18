@@ -11,7 +11,8 @@ class ProductResponse {
 
   factory ProductResponse.fromJson(Map<String, dynamic> json) {
     final status = json['status'] as bool? ?? false;
-    final dataList = (json['data'] as List<dynamic>?)?.cast<Map<String, dynamic>>() ?? [];
+    final dataList =
+        (json['data'] as List<dynamic>?)?.cast<Map<String, dynamic>>() ?? [];
     final error = json['error'] as Map<String, dynamic>?;
 
     return ProductResponse(

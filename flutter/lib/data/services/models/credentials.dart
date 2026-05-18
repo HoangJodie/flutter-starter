@@ -5,5 +5,11 @@ class Credentials {
   final String password;
   final int expiredTime;
 
-  Credentials(this.accessToken, this.email, this.producerId, this.password, this.expiredTime);
+  Credentials(
+    this.accessToken,
+    this.email,
+    this.producerId,
+    this.password,
+    this.expiredTime,
+  );
 }

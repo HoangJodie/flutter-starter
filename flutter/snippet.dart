@@ -1,0 +1,1 @@
+class ApiError { final String errorCode; ApiError(this.errorCode);} class Result<T, E> {} class Success<T, E> extends Result<T, E> { final T value; Success(this.value);} void main() { var x = Future<Result<int, ApiError>>.value(Success<int, ApiError>(1)); print(x); }

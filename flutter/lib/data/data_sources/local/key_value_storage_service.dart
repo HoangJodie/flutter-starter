@@ -1,4 +1,3 @@
-
 // import 'package:nt_ft_cryptography/nt_ft_cryptography_plugin.dart';
 // import 'package:nt_ft_cryptography/password_hash_algorithm.dart';
 // import 'package:nt_ft_storage/nt_ft_storage.dart';
@@ -29,8 +28,8 @@ class KeyValueStorageService {
   // }
 
   void setSecretKey(String secretKey) {}
-      // _keyValueStorage.setSecureValue(SharedPreferencesKey.secretKey, secretKey);
+  // _keyValueStorage.setSecureValue(SharedPreferencesKey.secretKey, secretKey);
 
   Future<String?> getSecretKey() => Future.value("");
-      // _keyValueStorage.getSecureValue(SharedPreferencesKey.secretKey);
+  // _keyValueStorage.getSecureValue(SharedPreferencesKey.secretKey);
 }

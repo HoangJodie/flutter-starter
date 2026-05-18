@@ -11,7 +11,6 @@ abstract class IBiometricStorageService {
   Future<List<String>> getAvailableEnrollBiometrics();
   Future<bool> isBiometricEnableOnDevice();
   Future<bool?> authenticate();
-
 }
 
 @Injectable(as: IBiometricStorageService)
@@ -21,7 +20,9 @@ class BiometricStorageService implements IBiometricStorageService {
 
   final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
 
-  BiometricStorageService(/*{required this.authPlugin, required this.biometricStorage}*/);
+  BiometricStorageService(
+    /*{required this.authPlugin, required this.biometricStorage}*/
+  );
 
   //Returns whether this device supports biometric/secure storage
   // return false if current device running on simulator ios
@@ -72,6 +73,5 @@ class BiometricStorageService implements IBiometricStorageService {
   }
 
   @override
-  Future<bool?> authenticate() => Future.value(false);// biometricStorage.authenticate();
-
+  Future<bool?> authenticate() => Future.value(false); // biometricStorage.authenticate();
 }

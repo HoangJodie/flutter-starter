@@ -13,7 +13,12 @@ class ValidationFailedState extends LoginState {
   final bool isProducerError;
   final String errorMesssage;
 
-  ValidationFailedState({required this.isEmailError, required this.isPasswordError, required this.isProducerError, required this.errorMesssage});
+  ValidationFailedState({
+    required this.isEmailError,
+    required this.isPasswordError,
+    required this.isProducerError,
+    required this.errorMesssage,
+  });
 }
 
 class IncorrectLoginCredentialsState extends LoginState {}
@@ -44,8 +49,6 @@ class LoginWithBiometricLockoutState extends LoginState {
   LoginWithBiometricLockoutState({required this.errorMessage});
 }
 
-
 class BiometricPermissionDenyState extends LoginState {}
 
 class DisabledBiometricAppSettingsState extends LoginState {}
-

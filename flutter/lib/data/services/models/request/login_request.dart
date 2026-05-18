@@ -3,5 +3,9 @@ class LoginRequest {
   String password;
   String producerId;
 
-  LoginRequest({required this.email, required this.password, required this.producerId});
+  LoginRequest({
+    required this.email,
+    required this.password,
+    required this.producerId,
+  });
 }

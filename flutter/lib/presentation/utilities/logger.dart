@@ -44,23 +44,28 @@ class AppLogger {
 }
 
 abstract class NTLogger {
-  void onLog(Level level, dynamic message,
-      [dynamic error, StackTrace? stackTrace]);
+  void onLog(
+    Level level,
+    dynamic message, [
+    dynamic error,
+    StackTrace? stackTrace,
+  ]);
 }
 
 class DebugLogger implements NTLogger {
   static final _logger = Logger(
-      printer: PrettyPrinter(
-        methodCount: 0,
-        errorMethodCount: 5,
-        lineLength: 50,
-        colors: true,
-        printEmojis: true,
-        printTime: false,
-      ));
+    printer: PrettyPrinter(
+      methodCount: 0,
+      errorMethodCount: 5,
+      lineLength: 50,
+      colors: true,
+      printEmojis: true,
+      printTime: false,
+    ),
+  );
   @override
   void onLog(Level level, message, [dynamic error, StackTrace? stackTrace]) {
-    _logger.log(level, message, error:  error, stackTrace: stackTrace);
+    _logger.log(level, message, error: error, stackTrace: stackTrace);
   }
 }
 

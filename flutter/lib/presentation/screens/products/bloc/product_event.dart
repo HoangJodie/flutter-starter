@@ -7,8 +7,5 @@ class FetchProductsEvent extends ProductEvent {
   final String? name;
   final String? priceUnit;
 
-  FetchProductsEvent({
-    this.name,
-    this.priceUnit,
-  });
+  FetchProductsEvent({this.name, this.priceUnit});
 }

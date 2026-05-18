@@ -5,7 +5,7 @@ import 'package:async/async.dart';
 abstract class LocalDataSource {
   Future<void> init();
   Future<void> removeAll();
-// Future<void> openNTBox();
+  // Future<void> openNTBox();
   // Future<void> saveUserProfile(ProfileLocalDBModel userProfile);
   // Future<ProfileLocalDBModel> getUserProfile(String key);
 }

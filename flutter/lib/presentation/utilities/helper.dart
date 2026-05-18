@@ -10,21 +10,19 @@ class Helper {
     SortOrder sortOrder = SortOrder.asc,
     String? parentId,
   }) {
-    final children = items
-      .where((item) => getParentId(item) == parentId)
-      .map((item) {
-        final childNodes = buildTreeRecursive<T>(
-          items,
-          getId: getId,
-          getParentId: getParentId,
-          copyWithChildren: copyWithChildren,
-          getSortKey: getSortKey,
-          sortOrder: sortOrder,
-          parentId: getId(item),
-        );
-        return copyWithChildren(item, childNodes);
-      })
-      .toList();
+    final children =
+        items.where((item) => getParentId(item) == parentId).map((item) {
+          final childNodes = buildTreeRecursive<T>(
+            items,
+            getId: getId,
+            getParentId: getParentId,
+            copyWithChildren: copyWithChildren,
+            getSortKey: getSortKey,
+            sortOrder: sortOrder,
+            parentId: getId(item),
+          );
+          return copyWithChildren(item, childNodes);
+        }).toList();
 
     if (getSortKey != null) {
       children.sort((a, b) {
@@ -46,5 +44,4 @@ class Helper {
 
     return int.tryParse(match.group(1)!);
   }
-
 }

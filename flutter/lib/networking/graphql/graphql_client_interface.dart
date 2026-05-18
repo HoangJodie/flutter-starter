@@ -12,5 +12,5 @@ abstract class IGraphqlClient {
   //       ProgressCallback? onReceiveProgress,
   //     });
 
-    Future<dynamic> get(String query, Map<String, dynamic> variables);
+  Future<dynamic> get(String query, Map<String, dynamic> variables);
 }

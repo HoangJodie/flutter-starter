@@ -88,9 +88,11 @@ class UnSecureHiveStorage {
   @override
   Future<List<dynamic>> getAllData({required String name}) async {
     final box = Hive.box<String>(name);
-    final data = List.generate(box.length, (box).getAt)
-        .map((e) => json.decode(e ?? ''))
-        .toList();
+    final data =
+        List.generate(
+          box.length,
+          (box).getAt,
+        ).map((e) => json.decode(e ?? '')).toList();
     return data;
   }
 
@@ -120,17 +122,21 @@ class UnSecureHiveStorage {
   ///   - limit: `int`
   ///   - onGetListDataSuccess: `CallBack` returns list data in this box.
   @override
-  Future<List<dynamic>> getListData(
-      {required String name, required int page, required int limit}) async {
+  Future<List<dynamic>> getListData({
+    required String name,
+    required int page,
+    required int limit,
+  }) async {
     final box = Hive.box<String>(name);
     final total = box.length;
     final start = (page - 1) * limit;
     final newDataCount = min(total - start, limit);
 
-    final data = List.generate(newDataCount, (index) {
-      final value = box.getAt(start + index);
-      return json.decode(value ?? '');
-    }).toList();
+    final data =
+        List.generate(newDataCount, (index) {
+          final value = box.getAt(start + index);
+          return json.decode(value ?? '');
+        }).toList();
     return data;
   }
 }

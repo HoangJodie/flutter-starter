@@ -1,4 +1,3 @@
-
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -18,11 +17,11 @@ class FileStorageService implements IFileStorageService {
 
   Future<String> get _localPath async {
     late String dir;
-    if(Platform.isAndroid) {
+    if (Platform.isAndroid) {
       const downloadsFolderPath = '/storage/emulated/0/Download/';
       Directory directory = Directory(downloadsFolderPath);
       dir = directory.path;
-    } else if(Platform.isIOS) {
+    } else if (Platform.isIOS) {
       dir = (await getApplicationDocumentsDirectory()).path;
     }
     return dir;
@@ -47,5 +46,4 @@ class FileStorageService implements IFileStorageService {
       return false;
     }
   }
-
 }

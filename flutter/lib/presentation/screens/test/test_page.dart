@@ -9,28 +9,30 @@ class TestPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: AppColors.appBarBackgroundColor,
-          systemOverlayStyle: const SystemUiOverlayStyle(
-              statusBarColor: Colors.transparent,
-              statusBarIconBrightness: Brightness.light
-          ),
-          leading: IconButton(
-            icon: const Column(
-              children: [
-                Icon(Icons.menu),
-                Text("Menu", style: TextStyle(color: AppColors.white, fontSize: 8), overflow: TextOverflow.ellipsis,)
-              ],
-            ),
-            onPressed: () {
-              Scaffold.of(context).openDrawer();
-              // scaffoldKey.currentState!.openDrawer();
-            },
-          ),
+      appBar: AppBar(
+        backgroundColor: AppColors.appBarBackgroundColor,
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
         ),
-        body: const Center(
-          child: Text("Demo drawer"),
-        )
+        leading: IconButton(
+          icon: const Column(
+            children: [
+              Icon(Icons.menu),
+              Text(
+                "Menu",
+                style: TextStyle(color: AppColors.white, fontSize: 8),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+          onPressed: () {
+            Scaffold.of(context).openDrawer();
+            // scaffoldKey.currentState!.openDrawer();
+          },
+        ),
+      ),
+      body: const Center(child: Text("Demo drawer")),
     );
   }
 }

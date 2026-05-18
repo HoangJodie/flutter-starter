@@ -16,24 +16,26 @@ class GraphqlClient implements IGraphqlClient {
 
   final Duration _timeoutSeconds = const Duration(seconds: 30);
 
-  GraphqlClient(this.config, {required this.getAccessToken, this.renewTokenCallBack}) {
+  GraphqlClient(
+    this.config, {
+    required this.getAccessToken,
+    this.renewTokenCallBack,
+  }) {
     _initNetworkWithConfig(config);
   }
 
   void _initNetworkWithConfig(GraphqlConfig config) {
-    final httpLink = HttpLink(
-      config.baseUrl ?? ""
-    );
+    final httpLink = HttpLink(config.baseUrl ?? "");
     final authLink = AuthLink(
-        getToken: () async {
-          return getAccessToken?.call() ?? "";
-        }
+      getToken: () async {
+        return getAccessToken?.call() ?? "";
+      },
     );
     link = authLink.concat(httpLink);
     client = GraphQLClient(
       link: link,
       cache: GraphQLCache(),
-      queryRequestTimeout: _timeoutSeconds
+      queryRequestTimeout: _timeoutSeconds,
     );
   }
 
@@ -41,16 +43,16 @@ class GraphqlClient implements IGraphqlClient {
   Future<dynamic> get(String query, Map<String, dynamic> variables) async {
     // print("=====>*${variables["getRemittanceListInput"]["producerId"]}" );
     client = GraphQLClient(
-        link: link,
-        cache: GraphQLCache(),
-        queryRequestTimeout: _timeoutSeconds
+      link: link,
+      cache: GraphQLCache(),
+      queryRequestTimeout: _timeoutSeconds,
     );
     final QueryOptions options = QueryOptions(
-        document: gql(query),
-        variables: variables
+      document: gql(query),
+      variables: variables,
     );
     final QueryResult result = await client.query(options);
-    if(result.hasException) {
+    if (result.hasException) {
       if (kDebugMode) {
         print("Has exception: $result");
       }
@@ -65,8 +67,8 @@ class GraphqlClient implements IGraphqlClient {
         final responseCode = response?.response["ResponseCode"];
         final errorMessage = response?.response["ErrorMessage"];
 
-        if (responseCode == AppConstants.kCode401
-            && errorMessage == AppConstants.kMsgInvalidAuthTime) {
+        if (responseCode == AppConstants.kCode401 &&
+            errorMessage == AppConstants.kMsgInvalidAuthTime) {
           throw SessionExpiredException();
         }
       }
@@ -78,5 +80,4 @@ class GraphqlClient implements IGraphqlClient {
     }
     return Success(result.data);
   }
-
 }

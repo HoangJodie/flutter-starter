@@ -1,15 +1,17 @@
-
 import 'dart:convert';
 
 extension StringX on String {
-  Map<String, dynamic> toMap() => isNotEmpty == true ? jsonDecode(this) as Map<String, dynamic> : {};
+  Map<String, dynamic> toMap() =>
+      isNotEmpty == true ? jsonDecode(this) as Map<String, dynamic> : {};
 
   String toTitleCase() {
     if (isEmpty) return this;
-    return split(' ').map((word) {
-      if (word.isEmpty) return word;
-      return word[0].toUpperCase() + word.substring(1).toLowerCase();
-    }).join(' ');
+    return split(' ')
+        .map((word) {
+          if (word.isEmpty) return word;
+          return word[0].toUpperCase() + word.substring(1).toLowerCase();
+        })
+        .join(' ');
   }
 
   String toCamelCaseFromVariable() {
@@ -45,14 +47,15 @@ extension StringX on String {
     var input = replaceAll(RegExp(r'[_\-\s]+'), ' ').trim();
     final parts = input.split(' ');
 
-    return parts.map((word) {
-      if (word.isEmpty) return '';
-      return word[0].toUpperCase() + word.substring(1).toLowerCase();
-    }).join('');
+    return parts
+        .map((word) {
+          if (word.isEmpty) return '';
+          return word[0].toUpperCase() + word.substring(1).toLowerCase();
+        })
+        .join('');
   }
 
   String removeAndTrimPathBy(String text) {
-    return replaceAll(text, '')
-      .replaceAll(RegExp(r'[\\/]+$'), '');
+    return replaceAll(text, '').replaceAll(RegExp(r'[\\/]+$'), '');
   }
 }

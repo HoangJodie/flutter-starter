@@ -17,11 +17,9 @@ class BaseResponse {
   BaseResponse({required this.isSuccess});
 
   factory BaseResponse.fromJson(Map<String, dynamic> json) {
-    return BaseResponse(
-      isSuccess: json['isSuccess'] as bool?,
-    )
-    ..errorMessage = json['errorMessage'] as String?
-    ..responseCode = json['responseCode'] as int?
-    ..errorCode = json['errorCode'] as String?;
+    return BaseResponse(isSuccess: json['isSuccess'] as bool?)
+      ..errorMessage = json['errorMessage'] as String?
+      ..responseCode = json['responseCode'] as int?
+      ..errorCode = json['errorCode'] as String?;
   }
 }

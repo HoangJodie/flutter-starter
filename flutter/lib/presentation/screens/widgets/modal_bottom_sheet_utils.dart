@@ -46,18 +46,22 @@ class ModalBottomSheetProps {
 
 class ModalBottomSheetUtils {
   static Future<T?> openMaterialModalBottomSheet<T>(
-      BuildContext context, Widget content, ModalBottomSheetProps props) {
+    BuildContext context,
+    Widget content,
+    ModalBottomSheetProps props,
+  ) {
     final sheetTheme = Theme.of(context).bottomSheetTheme;
     return showModalBottomSheet<T>(
       context: context,
       barrierLabel: props.barrierLabel,
       scrollControlDisabledMaxHeightRatio:
-      props.scrollControlDisabledMaxHeightRatio,
+          props.scrollControlDisabledMaxHeightRatio,
       showDragHandle: props.showDragHandle,
       sheetAnimationStyle: props.sheetAnimationStyle,
       useSafeArea: props.useSafeArea,
       barrierColor: props.barrierColor,
-      backgroundColor: props.backgroundColor ??
+      backgroundColor:
+          props.backgroundColor ??
           sheetTheme.modalBackgroundColor ??
           sheetTheme.backgroundColor,
       isDismissible: props.barrierDismissible,
