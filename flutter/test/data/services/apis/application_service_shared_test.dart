@@ -4,11 +4,15 @@ import 'package:flutter_demo/networking/restful/network_client.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../helpers/mock_providers.dart';
+
 void main() {
   group('NetworkServiceShared', () {
     test('returns cached restful and graphql clients', () {
       dotenv.testLoad(fileInput: '');
-      final service = NetworkServiceShared();
+      final service = NetworkServiceShared(
+        tokenStorageService: MockTokenStorageService(),
+      );
 
       final networkClient = service.abpNetworkClient;
       final sameNetworkClient = service.abpNetworkClient;

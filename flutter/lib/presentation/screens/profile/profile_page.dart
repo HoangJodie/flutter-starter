@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_demo/data/data_sources/profile_data_source.dart';
-import 'package:flutter_demo/data/data_sources/profile_local_data_source.dart';
-import 'package:flutter_demo/data/repositories/profile_repository.dart';
 import 'package:flutter_demo/data/services/storage/token_storage_service.dart';
-import 'package:flutter_demo/domain/usecases/profile_usecase.dart';
+import 'package:flutter_demo/di/injector.dart';
 import 'package:flutter_demo/presentation/config/app_colors.dart';
-import 'package:flutter_demo/presentation/helper/loading_helper.dart';
 import 'package:flutter_demo/presentation/routes/routers.dart';
 import 'package:flutter_demo/presentation/screens/profile/bloc/profile_bloc.dart';
 import 'package:flutter_demo/presentation/screens/profile/bloc/profile_event.dart';
@@ -36,14 +32,7 @@ class _ProfilePageState extends State<ProfilePage> {
     _ownsProfileBloc = widget.profileBloc == null;
     _profileBloc =
         widget.profileBloc ??
-        (ProfileBloc(
-          profileUseCase: ProfileUseCase(
-            repository: ProfileRepository(
-              profileDataSource: ProfileDataSource(),
-              profileLocalDataSource: ProfileLocalDataSource(),
-            ),
-          ),
-        )..add(FetchProfileEvent()));
+        (injector<ProfileBloc>()..add(FetchProfileEvent()));
   }
 
   @override
@@ -126,13 +115,6 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   void _onProfileStateChanged(BuildContext context, ProfileState state) {
-    if (state is ProfileLoadingState) {
-      LoadingHelper.show();
-      return;
-    }
-    if (LoadingHelper.isShow) {
-      LoadingHelper.dismiss();
-    }
     if (state is ProfileFailureState) {
       ScaffoldMessenger.of(
         context,
@@ -142,7 +124,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _logout() async {
     final navigator = Navigator.of(context);
-    await TokenStorageService().clearToken();
+    await injector<ITokenStorageService>().clearToken();
     navigator.pushNamedAndRemoveUntil(AppRouter.loginRoute, (route) => false);
   }
 }

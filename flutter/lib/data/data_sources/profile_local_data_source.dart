@@ -2,12 +2,14 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_demo/data/services/models/profile_response.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class IProfileLocalDataSource {
   Future<void> saveProfile(ProfileModel profile);
   Future<ProfileModel?> getProfile();
 }
 
+@LazySingleton(as: IProfileLocalDataSource)
 class ProfileLocalDataSource implements IProfileLocalDataSource {
   static const _profileKey = 'profile_data';
 

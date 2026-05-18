@@ -3,6 +3,7 @@ import 'package:flutter_demo/data/services/config/api_config.dart';
 import 'package:flutter_demo/data/services/models/product_detail_response.dart';
 import 'package:flutter_demo/data/services/models/product_response.dart';
 import 'package:flutter_demo/data/services/models/review_response.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class IProductDataSource {
   Future<ProductResponse> getProducts({String? name, String? priceUnit});
@@ -12,11 +13,12 @@ abstract class IProductDataSource {
   Future<ReviewResponse> getProductReviews(int productId);
 }
 
+@LazySingleton(as: IProductDataSource)
 class ProductDataSource implements IProductDataSource {
   final NetworkServiceShared _networkServiceShared;
 
-  ProductDataSource({NetworkServiceShared? networkServiceShared})
-    : _networkServiceShared = networkServiceShared ?? NetworkServiceShared();
+  ProductDataSource({required NetworkServiceShared networkServiceShared})
+    : _networkServiceShared = networkServiceShared;
 
   @override
   Future<ProductResponse> getProducts({String? name, String? priceUnit}) async {

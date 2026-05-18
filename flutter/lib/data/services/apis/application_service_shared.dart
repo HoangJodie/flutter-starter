@@ -8,14 +8,14 @@ import 'package:flutter_demo/networking/restful/network_client.dart';
 import 'package:flutter_demo/networking/restful/network_client_interface.dart';
 import 'package:flutter_demo/networking/restful/network_config.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class NetworkServiceShared {
-  NetworkServiceShared._internal();
-  static final NetworkServiceShared _singleton =
-      NetworkServiceShared._internal();
-  factory NetworkServiceShared() => _singleton;
+  final ITokenStorageService _tokenStorageService;
 
-  //late final IAuthUseCase _authUseCase = GetIt.I<IAuthUseCase>();
+  NetworkServiceShared({required ITokenStorageService tokenStorageService})
+    : _tokenStorageService = tokenStorageService;
 
   INetworkClient? _abpNetworkClient;
   IGraphqlClient? _abpGraphglClient;
@@ -53,7 +53,7 @@ class NetworkServiceShared {
   }
 
   Future<String> getOrRenewAccessToken() async {
-    final token = await TokenStorageService().getToken();
+    final token = await _tokenStorageService.getToken();
     return token ?? '';
   }
 }

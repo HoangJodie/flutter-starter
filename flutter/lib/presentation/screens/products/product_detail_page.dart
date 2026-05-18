@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_demo/core/models/result.dart';
-import 'package:flutter_demo/data/data_sources/product_datasource.dart';
-import 'package:flutter_demo/data/repositories/product_repository.dart';
+import 'package:flutter_demo/di/injector.dart';
 import 'package:flutter_demo/domain/entities/products/product.dart';
 import 'package:flutter_demo/domain/entities/products/review.dart';
-import 'package:flutter_demo/domain/mapper/products/product_mapper.dart';
 import 'package:flutter_demo/domain/usecases/product_usecase.dart';
 import 'package:flutter_demo/presentation/config/app_colors.dart';
 import 'package:flutter_demo/presentation/screens/widgets/common/page_header.dart';
@@ -33,14 +31,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   @override
   void initState() {
     super.initState();
-    _productUseCase =
-        widget.productUseCase ??
-        ProductUseCase(
-          repository: ProductRepository(
-            productDataSource: ProductDataSource(),
-            mapper: ProductMapper(),
-          ),
-        );
+    _productUseCase = widget.productUseCase ?? injector<IProductUseCase>();
     _loadFuture = _loadDetail();
   }
 

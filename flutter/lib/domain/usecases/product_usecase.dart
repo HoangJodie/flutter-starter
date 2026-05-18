@@ -2,6 +2,7 @@ import 'package:flutter_demo/core/models/result.dart';
 import 'package:flutter_demo/domain/entities/products/product.dart';
 import 'package:flutter_demo/domain/entities/products/review.dart';
 import 'package:flutter_demo/domain/repositories/product_repository_interface.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class IProductUseCase {
   Future<Result<List<ProductEntity>, ApiError>> getProducts({
@@ -14,6 +15,7 @@ abstract class IProductUseCase {
   Future<Result<List<ReviewEntity>, ApiError>> getProductReviews(int productId);
 }
 
+@Injectable(as: IProductUseCase)
 class ProductUseCase implements IProductUseCase {
   final IProductRepository _repository;
 

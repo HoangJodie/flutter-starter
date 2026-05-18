@@ -1,4 +1,5 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class ITokenStorageService {
   Future<void> saveToken(String token);
@@ -6,6 +7,7 @@ abstract class ITokenStorageService {
   Future<void> clearToken();
 }
 
+@LazySingleton(as: ITokenStorageService)
 class TokenStorageService implements ITokenStorageService {
   static const String _tokenKey = 'auth_token';
   final FlutterSecureStorage _secureStorage;

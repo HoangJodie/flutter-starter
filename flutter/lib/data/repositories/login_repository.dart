@@ -4,7 +4,9 @@ import 'package:flutter_demo/data/services/storage/token_storage_service.dart';
 import 'package:flutter_demo/domain/entities/login/login_data.dart';
 import 'package:flutter_demo/domain/mapper/login/login_data_mapper.dart';
 import 'package:flutter_demo/domain/repositories/login_repository_interface.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: ILoginRepository)
 class LoginRepository implements ILoginRepository {
   final ILoginDataSource _loginDataSource;
   final ITokenStorageService _tokenStorageService;
@@ -12,11 +14,11 @@ class LoginRepository implements ILoginRepository {
 
   LoginRepository({
     required ILoginDataSource loginDataSource,
-    ITokenStorageService? tokenStorageService,
-    LoginDataMapper? mapper,
+    required ITokenStorageService tokenStorageService,
+    required LoginDataMapper mapper,
   }) : _loginDataSource = loginDataSource,
-       _tokenStorageService = tokenStorageService ?? TokenStorageService(),
-       _mapper = mapper ?? LoginDataMapper();
+       _tokenStorageService = tokenStorageService,
+       _mapper = mapper;
 
   @override
   Future<Result<LoginData, ApiError>> login({

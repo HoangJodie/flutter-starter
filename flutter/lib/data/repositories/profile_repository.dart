@@ -4,7 +4,9 @@ import 'package:flutter_demo/data/data_sources/profile_local_data_source.dart';
 import 'package:flutter_demo/domain/entities/profile/profile_entity.dart';
 import 'package:flutter_demo/domain/mapper/profile/profile_mapper.dart';
 import 'package:flutter_demo/domain/repositories/profile_repository_interface.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: IProfileRepository)
 class ProfileRepository implements IProfileRepository {
   final IProfileDataSource _profileDataSource;
   final IProfileLocalDataSource _profileLocalDataSource;
@@ -13,10 +15,10 @@ class ProfileRepository implements IProfileRepository {
   ProfileRepository({
     required IProfileDataSource profileDataSource,
     required IProfileLocalDataSource profileLocalDataSource,
-    ProfileMapper? mapper,
+    required ProfileMapper mapper,
   }) : _profileDataSource = profileDataSource,
        _profileLocalDataSource = profileLocalDataSource,
-       _mapper = mapper ?? ProfileMapper();
+       _mapper = mapper;
 
   @override
   Future<Result<ProfileEntity, ApiError>> getProfile() async {

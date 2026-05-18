@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'data/services/config/environments_config.dart';
+import 'di/injector.dart';
 import 'presentation/myapp.dart';
 import 'presentation/utilities/logger.dart';
 
@@ -18,6 +19,7 @@ Future<void> loadInitInstanceApp() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await F.loadEnv();
+  await injectDependencies();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,

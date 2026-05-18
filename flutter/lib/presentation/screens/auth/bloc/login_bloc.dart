@@ -4,7 +4,9 @@ import 'package:flutter_demo/domain/usecases/login_usecase.dart';
 import 'package:flutter_demo/presentation/screens/auth/bloc/login_event.dart';
 import 'package:flutter_demo/presentation/screens/auth/bloc/login_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final ILoginUseCase loginUseCase;
 

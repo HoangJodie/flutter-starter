@@ -4,7 +4,9 @@ import 'package:flutter_demo/domain/usecases/product_usecase.dart';
 import 'package:flutter_demo/presentation/screens/products/bloc/product_event.dart';
 import 'package:flutter_demo/presentation/screens/products/bloc/product_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class ProductBloc extends Bloc<ProductEvent, ProductState> {
   final IProductUseCase productUseCase;
 

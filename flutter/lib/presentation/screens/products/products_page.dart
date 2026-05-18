@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_demo/data/data_sources/product_datasource.dart';
-import 'package:flutter_demo/data/repositories/product_repository.dart';
+import 'package:flutter_demo/di/injector.dart';
 import 'package:flutter_demo/domain/entities/products/product.dart';
-import 'package:flutter_demo/domain/mapper/products/product_mapper.dart';
-import 'package:flutter_demo/domain/usecases/product_usecase.dart';
 import 'package:flutter_demo/presentation/config/app_colors.dart';
-import 'package:flutter_demo/presentation/helper/loading_helper.dart';
 import 'package:flutter_demo/presentation/routes/routers.dart';
 import 'package:flutter_demo/presentation/screens/products/bloc/product_bloc.dart';
 import 'package:flutter_demo/presentation/screens/products/bloc/product_event.dart';
@@ -45,14 +41,8 @@ class _ProductsPageState extends State<ProductsPage> {
     _ownsProductBloc = widget.productBloc == null;
     _productBloc =
         widget.productBloc ??
-        (ProductBloc(
-          productUseCase: ProductUseCase(
-            repository: ProductRepository(
-              productDataSource: ProductDataSource(),
-              mapper: ProductMapper(),
-            ),
-          ),
-        )..add(FetchProductsEvent(name: null, priceUnit: null)));
+        (injector<ProductBloc>()
+          ..add(FetchProductsEvent(name: null, priceUnit: null)));
   }
 
   @override
@@ -74,15 +64,6 @@ class _ProductsPageState extends State<ProductsPage> {
   }
 
   void _onProductsListener(BuildContext context, ProductState state) {
-    if (state is ProductLoadingState) {
-      LoadingHelper.show();
-      return;
-    }
-
-    if (LoadingHelper.isShow) {
-      LoadingHelper.dismiss();
-    }
-
     if (state is ProductFailureState) {
       ScaffoldMessenger.of(
         context,

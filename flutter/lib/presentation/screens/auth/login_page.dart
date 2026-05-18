@@ -1,7 +1,4 @@
-import 'package:flutter_demo/data/data_sources/login_data_source.dart';
-import 'package:flutter_demo/data/repositories/login_repository.dart';
-import 'package:flutter_demo/data/services/storage/token_storage_service.dart';
-import 'package:flutter_demo/domain/usecases/login_usecase.dart';
+import 'package:flutter_demo/di/injector.dart';
 import 'package:flutter_demo/presentation/config/app_colors.dart';
 import 'package:flutter_demo/presentation/helper/loading_helper.dart';
 import 'package:flutter_demo/presentation/routes/routers.dart';
@@ -41,16 +38,7 @@ class LoginPageState extends State<LoginPage> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _ownsLoginBloc = widget.loginBloc == null;
-    _loginBloc =
-        widget.loginBloc ??
-        LoginBloc(
-          loginUseCase: LoginUseCase(
-            LoginRepository(
-              loginDataSource: LoginDataSource(),
-              tokenStorageService: TokenStorageService(),
-            ),
-          ),
-        );
+    _loginBloc = widget.loginBloc ?? injector<LoginBloc>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loginBloc.add(CheckBiometricSupportEvent());
     });

@@ -1,6 +1,7 @@
 import 'package:flutter_demo/core/models/result.dart';
 import 'package:flutter_demo/domain/entities/login/login_data.dart';
 import 'package:flutter_demo/domain/repositories/login_repository_interface.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class ILoginUseCase {
   Future<Result<LoginData, ApiError>> login({
@@ -10,6 +11,7 @@ abstract class ILoginUseCase {
   });
 }
 
+@Injectable(as: ILoginUseCase)
 class LoginUseCase implements ILoginUseCase {
   final ILoginRepository _loginRepository;
 

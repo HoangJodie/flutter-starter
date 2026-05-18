@@ -5,7 +5,9 @@ import 'package:flutter_demo/domain/entities/products/review.dart';
 import 'package:flutter_demo/domain/mapper/products/product_mapper.dart';
 import 'package:flutter_demo/domain/mapper/products/review_mapper.dart';
 import 'package:flutter_demo/domain/repositories/product_repository_interface.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: IProductRepository)
 class ProductRepository implements IProductRepository {
   final IProductDataSource _productDataSource;
   final ProductMapper _mapper;
@@ -13,11 +15,11 @@ class ProductRepository implements IProductRepository {
 
   ProductRepository({
     required IProductDataSource productDataSource,
-    ProductMapper? mapper,
-    ReviewMapper? reviewMapper,
+    required ProductMapper mapper,
+    required ReviewMapper reviewMapper,
   }) : _productDataSource = productDataSource,
-       _mapper = mapper ?? ProductMapper(),
-       _reviewMapper = reviewMapper ?? ReviewMapper();
+       _mapper = mapper,
+       _reviewMapper = reviewMapper;
 
   @override
   Future<Result<List<ProductEntity>, ApiError>> getProducts({

@@ -1,6 +1,7 @@
 import 'package:flutter_demo/data/services/apis/application_service_shared.dart';
 import 'package:flutter_demo/data/services/config/api_config.dart';
 import 'package:flutter_demo/data/services/models/login_response.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class ILoginDataSource {
   Future<LoginResponse> login({
@@ -9,11 +10,12 @@ abstract class ILoginDataSource {
   });
 }
 
+@LazySingleton(as: ILoginDataSource)
 class LoginDataSource implements ILoginDataSource {
   final NetworkServiceShared _networkServiceShared;
 
-  LoginDataSource({NetworkServiceShared? networkServiceShared})
-    : _networkServiceShared = networkServiceShared ?? NetworkServiceShared();
+  LoginDataSource({required NetworkServiceShared networkServiceShared})
+    : _networkServiceShared = networkServiceShared;
 
   @override
   Future<LoginResponse> login({

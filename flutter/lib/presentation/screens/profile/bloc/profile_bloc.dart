@@ -4,7 +4,9 @@ import 'package:flutter_demo/domain/entities/profile/profile_entity.dart';
 import 'package:flutter_demo/domain/usecases/profile_usecase.dart';
 import 'package:flutter_demo/presentation/screens/profile/bloc/profile_event.dart';
 import 'package:flutter_demo/presentation/screens/profile/bloc/profile_state.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final ProfileUseCase profileUseCase;
 
