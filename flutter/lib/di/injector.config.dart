@@ -24,6 +24,7 @@ import 'package:flutter_demo/domain/usecases/product_usecase.dart';
 import 'package:flutter_demo/domain/usecases/profile_usecase.dart';
 import 'package:flutter_demo/presentation/screens/auth/bloc/login_bloc.dart';
 import 'package:flutter_demo/presentation/screens/checkout/bloc/checkout_bloc.dart';
+import 'package:flutter_demo/presentation/screens/order_history/bloc/order_history_bloc.dart';
 import 'package:flutter_demo/presentation/screens/products/bloc/product_bloc.dart';
 import 'package:flutter_demo/presentation/screens/profile/bloc/profile_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -97,6 +98,7 @@ extension GetItInjectableX on GetIt {
 
     registerFactory(() => LoginBloc(loginUseCase: this()));
     registerFactory(() => CheckoutBloc(orderUseCase: this()));
+    registerFactory(() => OrderHistoryBloc(orderUseCase: this()));
     registerFactory(() => ProductBloc(productUseCase: this()));
     registerFactory(() => ProfileBloc(profileUseCase: this()));
 

@@ -23,11 +23,17 @@ class FakeOrderUseCase implements IOrderUseCase {
       status: 'pending',
     ),
   );
+  Result<List<OrderEntity>, ApiError> ordersResult = const Success([]);
   CreateOrderRequest? capturedRequest;
 
   @override
   Future<Result<List<String>, ApiError>> getPaymentMethods() async {
     return paymentMethodsResult;
+  }
+
+  @override
+  Future<Result<List<OrderEntity>, ApiError>> getOrders() async {
+    return ordersResult;
   }
 
   @override

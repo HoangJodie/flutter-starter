@@ -236,6 +236,89 @@ void main() {
       expect(response.status, isTrue);
       expect(response.data?.id, 1);
     });
+
+    test('gets orders and parses response', () async {
+      final client =
+          FakeNetworkClient()
+            ..responses[APIConfig.getOrders] = {
+              'status': true,
+              'data': [
+                {
+                  'id': 1,
+                  'userId': 3,
+                  'items': [
+                    {'productId': 1, 'quantity': 2, 'price': 99.99},
+                  ],
+                  'totalAmount': 199.98,
+                  'shippingAddress': '123 Main St',
+                  'paymentMethod': 'credit_card',
+                  'status': 'pending',
+                },
+              ],
+            };
+      final dataSource = OrderDataSource(
+        networkServiceShared: serviceWith(client),
+      );
+
+      final response = await dataSource.getOrders();
+
+      expect(client.lastUri, APIConfig.getOrders);
+      expect(response.status, isTrue);
+      expect(response.data.single.id, 1);
+    });
+
+    test('parses order responses from non-string-keyed maps', () async {
+      final client =
+          FakeNetworkClient()
+            ..responses[APIConfig.getPaymentMethods] = {
+              'status': true,
+              'data': ['credit_card'],
+            }
+            ..responses[APIConfig.getOrders] = Map<dynamic, dynamic>.from({
+              'status': true,
+              'data': [
+                {
+                  'id': 2,
+                  'userId': 3,
+                  'items': <Map<String, dynamic>>[],
+                  'totalAmount': 45,
+                  'shippingAddress': '456 Main St',
+                  'paymentMethod': 'paypal',
+                  'status': 'delivered',
+                },
+              ],
+            })
+            ..responses[APIConfig.createOrder] = Map<dynamic, dynamic>.from({
+              'status': true,
+              'data': {
+                'id': 3,
+                'userId': 3,
+                'items': <Map<String, dynamic>>[],
+                'totalAmount': 10,
+                'shippingAddress': '789 Main St',
+                'paymentMethod': 'credit_card',
+                'status': 'pending',
+              },
+            });
+      final dataSource = OrderDataSource(
+        networkServiceShared: serviceWith(client),
+      );
+
+      final methods = await dataSource.getPaymentMethods();
+      final orders = await dataSource.getOrders();
+      final created = await dataSource.createOrder(
+        const CreateOrderRequest(
+          items: [],
+          totalAmount: 10,
+          shippingAddress: '789 Main St',
+          paymentMethod: 'credit_card',
+        ),
+      );
+
+      expect(methods.data, ['credit_card']);
+      expect(orders.data.single.id, 2);
+      expect(created.data?.id, 3);
+    });
   });
 
   group('ProfileDataSource', () {

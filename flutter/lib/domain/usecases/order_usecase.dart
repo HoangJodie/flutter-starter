@@ -7,6 +7,8 @@ import 'package:injectable/injectable.dart';
 abstract class IOrderUseCase {
   Future<Result<List<String>, ApiError>> getPaymentMethods();
 
+  Future<Result<List<OrderEntity>, ApiError>> getOrders();
+
   Future<Result<OrderEntity, ApiError>> createOrder(
     CreateOrderRequest request,
   );
@@ -22,6 +24,11 @@ class OrderUseCase implements IOrderUseCase {
   @override
   Future<Result<List<String>, ApiError>> getPaymentMethods() async {
     return await _repository.getPaymentMethods();
+  }
+
+  @override
+  Future<Result<List<OrderEntity>, ApiError>> getOrders() async {
+    return await _repository.getOrders();
   }
 
   @override

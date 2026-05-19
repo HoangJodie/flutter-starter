@@ -37,6 +37,23 @@ class OrderRepository implements IOrderRepository {
   }
 
   @override
+  Future<Result<List<OrderEntity>, ApiError>> getOrders() async {
+    try {
+      final response = await _orderDataSource.getOrders();
+
+      if (!response.status) {
+        return Failure(
+          ApiError(response.errorMessage ?? 'Failed to fetch orders'),
+        );
+      }
+
+      return Success(response.data.map(_mapper.mapToEntity).toList());
+    } catch (error) {
+      return Failure(ApiError(error.toString()));
+    }
+  }
+
+  @override
   Future<Result<OrderEntity, ApiError>> createOrder(
     CreateOrderRequest request,
   ) async {

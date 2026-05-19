@@ -31,6 +31,11 @@ class FakeOrderUseCase implements IOrderUseCase {
   }
 
   @override
+  Future<Result<List<OrderEntity>, ApiError>> getOrders() async {
+    return const Success([]);
+  }
+
+  @override
   Future<Result<OrderEntity, ApiError>> createOrder(
     CreateOrderRequest request,
   ) async {

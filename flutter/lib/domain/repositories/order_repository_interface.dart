@@ -5,6 +5,8 @@ import 'package:flutter_demo/domain/entities/orders/order_entity.dart';
 abstract class IOrderRepository {
   Future<Result<List<String>, ApiError>> getPaymentMethods();
 
+  Future<Result<List<OrderEntity>, ApiError>> getOrders();
+
   Future<Result<OrderEntity, ApiError>> createOrder(
     CreateOrderRequest request,
   );

@@ -1,5 +1,6 @@
 import 'package:flutter_demo/presentation/screens/auth/login_page.dart';
 import 'package:flutter_demo/presentation/screens/checkout/checkout_page.dart';
+import 'package:flutter_demo/presentation/screens/order_history/order_history_page.dart';
 import 'package:flutter_demo/presentation/screens/products/product_detail_page.dart';
 import 'package:flutter_demo/presentation/screens/products/products_page.dart';
 import 'package:flutter_demo/presentation/screens/profile/profile_page.dart';
@@ -14,6 +15,7 @@ abstract class AppRouter {
   static const String productsRoute = '/products';
   static const String productDetailRoute = '/product-detail';
   static const String checkoutRoute = '/checkout';
+  static const String orderHistoryRoute = '/order-history';
   static const String profileRoute = '/profile';
   static const String testRoute = '/test';
 
@@ -25,6 +27,7 @@ abstract class AppRouter {
   static Map<String, Widget Function(BuildContext)> routes = {
     initialRoute: (context) => const LoginPage(),
     productsRoute: (context) => const ProductsPage(),
+    orderHistoryRoute: (context) => const OrderHistoryPage(),
     profileRoute: (context) => const ProfilePage(),
     testRoute: (context) => const TestPage(),
   };
@@ -64,6 +67,12 @@ abstract class AppRouter {
         return MaterialPageRoute<dynamic>(
           builder: (context) {
             return CheckoutPage(arguments: arguments);
+          },
+        );
+      case AppRouter.orderHistoryRoute:
+        return MaterialPageRoute<dynamic>(
+          builder: (context) {
+            return const OrderHistoryPage();
           },
         );
       case AppRouter.profileRoute:

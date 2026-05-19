@@ -72,7 +72,10 @@ class _ProfilePageState extends State<ProfilePage> {
                   if (state is ProfileLoadedState) {
                     return ProfileContent(
                       profile: state.profile,
-                      onOrderHistoryTap: () {},
+                      onOrderHistoryTap:
+                          () => Navigator.of(
+                            context,
+                          ).pushNamed(AppRouter.orderHistoryRoute),
                       onLogoutTap: _logout,
                     );
                   }

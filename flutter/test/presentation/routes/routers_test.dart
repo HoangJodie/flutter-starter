@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_demo/presentation/routes/routers.dart';
 import 'package:flutter_demo/presentation/screens/auth/login_page.dart';
 import 'package:flutter_demo/presentation/screens/checkout/checkout_page.dart';
+import 'package:flutter_demo/presentation/screens/order_history/order_history_page.dart';
 import 'package:flutter_demo/presentation/screens/products/products_page.dart';
 import 'package:flutter_demo/presentation/screens/profile/profile_page.dart';
 import 'package:flutter_demo/presentation/screens/test/test_page.dart';
@@ -25,6 +26,10 @@ void main() {
         isA<ProfilePage>(),
       );
       expect(
+        AppRouter.routes[AppRouter.orderHistoryRoute]!(FakeBuildContext()),
+        isA<OrderHistoryPage>(),
+      );
+      expect(
         AppRouter.routes[AppRouter.testRoute]!(FakeBuildContext()),
         isA<TestPage>(),
       );
@@ -44,6 +49,12 @@ void main() {
       expect(
         AppRouter.generateRoute(
           const RouteSettings(name: AppRouter.profileRoute),
+        ),
+        isA<MaterialPageRoute>(),
+      );
+      expect(
+        AppRouter.generateRoute(
+          const RouteSettings(name: AppRouter.orderHistoryRoute),
         ),
         isA<MaterialPageRoute>(),
       );

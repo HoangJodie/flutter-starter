@@ -22,6 +22,34 @@ class OrderResponse {
   }
 }
 
+class OrdersResponse {
+  final bool status;
+  final List<Order> data;
+  final String? errorMessage;
+
+  const OrdersResponse({
+    required this.status,
+    required this.data,
+    this.errorMessage,
+  });
+
+  factory OrdersResponse.fromJson(Map<String, dynamic> json) {
+    final error = json['error'] as Map<String, dynamic>?;
+    final dataList = (json['data'] as List<dynamic>?) ?? [];
+
+    return OrdersResponse(
+      status: json['status'] as bool? ?? false,
+      data:
+          dataList
+              .whereType<Map<String, dynamic>>()
+              .map((item) => Order.fromJson(item))
+              .toList(),
+      errorMessage:
+          error != null ? error.toString() : json['message'] as String?,
+    );
+  }
+}
+
 class Order {
   final int id;
   final int userId;

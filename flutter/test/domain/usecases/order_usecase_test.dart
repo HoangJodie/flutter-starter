@@ -19,11 +19,17 @@ class FakeOrderRepository implements IOrderRepository {
       status: 'pending',
     ),
   );
+  Result<List<OrderEntity>, ApiError> ordersResult = const Success([]);
   CreateOrderRequest? capturedRequest;
 
   @override
   Future<Result<List<String>, ApiError>> getPaymentMethods() async {
     return paymentMethodsResult;
+  }
+
+  @override
+  Future<Result<List<OrderEntity>, ApiError>> getOrders() async {
+    return ordersResult;
   }
 
   @override
@@ -69,6 +75,26 @@ void main() {
       expect(result, isA<Success<OrderEntity, ApiError>>());
       expect(repository.capturedRequest, same(request));
     });
+
+    test('returns orders from repository', () async {
+      repository.ordersResult = const Success([
+        OrderEntity(
+          id: 2,
+          userId: 3,
+          items: [],
+          totalAmount: 45,
+          shippingAddress: '123 Main St',
+          paymentMethod: 'credit_card',
+          status: 'pending',
+        ),
+      ]);
+
+      final result = await useCase.getOrders();
+
+      expect(result, isA<Success<List<OrderEntity>, ApiError>>());
+      expect((result as Success<List<OrderEntity>, ApiError>).value.first.id, 2);
+    });
+
 
     test('returns failure from repository', () async {
       repository.paymentMethodsResult = const Failure(ApiError('error'));

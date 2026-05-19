@@ -8,6 +8,8 @@ import 'package:injectable/injectable.dart';
 abstract class IOrderDataSource {
   Future<PaymentMethodsResponse> getPaymentMethods();
 
+  Future<OrdersResponse> getOrders();
+
   Future<OrderResponse> createOrder(CreateOrderRequest request);
 }
 
@@ -31,6 +33,19 @@ class OrderDataSource implements IOrderDataSource {
     return PaymentMethodsResponse.fromJson(
       Map<String, dynamic>.from(response as Map),
     );
+  }
+
+  @override
+  Future<OrdersResponse> getOrders() async {
+    final response = await _networkServiceShared.abpNetworkClient.get(
+      APIConfig.getOrders,
+    );
+
+    if (response is Map<String, dynamic>) {
+      return OrdersResponse.fromJson(response);
+    }
+
+    return OrdersResponse.fromJson(Map<String, dynamic>.from(response as Map));
   }
 
   @override

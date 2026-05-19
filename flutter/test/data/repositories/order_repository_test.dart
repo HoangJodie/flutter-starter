@@ -4,6 +4,7 @@ import 'package:flutter_demo/data/repositories/order_repository.dart';
 import 'package:flutter_demo/data/services/models/order_response.dart';
 import 'package:flutter_demo/data/services/models/payment_methods_response.dart';
 import 'package:flutter_demo/data/services/models/request/create_order_request.dart';
+import 'package:flutter_demo/domain/entities/orders/order_entity.dart';
 import 'package:flutter_demo/domain/mapper/orders/order_mapper.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -22,7 +23,22 @@ class FakeOrderDataSource implements IOrderDataSource {
       status: 'pending',
     ),
   );
+  OrdersResponse ordersResponse = const OrdersResponse(
+    status: true,
+    data: [
+      Order(
+        id: 2,
+        userId: 3,
+        items: [OrderItem(productId: 3, quantity: 1, price: 45)],
+        totalAmount: 45,
+        shippingAddress: '456 Main St',
+        paymentMethod: 'paypal',
+        status: 'delivered',
+      ),
+    ],
+  );
   Object? paymentMethodsException;
+  Object? getOrdersException;
   Object? createOrderException;
   CreateOrderRequest? capturedRequest;
 
@@ -31,6 +47,13 @@ class FakeOrderDataSource implements IOrderDataSource {
     final exception = paymentMethodsException;
     if (exception != null) throw exception;
     return paymentMethodsResponse;
+  }
+
+  @override
+  Future<OrdersResponse> getOrders() async {
+    final exception = getOrdersException;
+    if (exception != null) throw exception;
+    return ordersResponse;
   }
 
   @override
@@ -102,6 +125,41 @@ void main() {
       expect((result as Success).value.id, equals(1));
       expect(dataSource.capturedRequest, same(request));
     });
+
+    test('returns orders on success', () async {
+      final result = await repository.getOrders();
+
+      expect(result, isA<Success<List<OrderEntity>, ApiError>>());
+      final orders = (result as Success<List<OrderEntity>, ApiError>).value;
+      expect(orders.length, 1);
+      expect(orders.first.id, equals(2));
+      expect(orders.first.status, equals('delivered'));
+    });
+
+    test('returns failure when get orders response is unsuccessful', () async {
+      dataSource.ordersResponse = const OrdersResponse(
+        status: false,
+        data: [],
+        errorMessage: 'Unauthorized',
+      );
+
+      final result = await repository.getOrders();
+
+      expect(result, isA<Failure<List<OrderEntity>, ApiError>>());
+      expect(
+        (result as Failure<List<OrderEntity>, ApiError>).exception.errorCode,
+        equals('Unauthorized'),
+      );
+    });
+
+    test('returns failure when get orders data source throws', () async {
+      dataSource.getOrdersException = Exception('Network error');
+
+      final result = await repository.getOrders();
+
+      expect(result, isA<Failure<List<OrderEntity>, ApiError>>());
+    });
+
 
     test('returns failure when create order response has no data', () async {
       dataSource.orderResponse = const OrderResponse(
