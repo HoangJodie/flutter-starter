@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_demo/data/services/models/profile_response.dart';
+import 'package:hive/hive.dart';
 import 'package:injectable/injectable.dart';
 
 abstract class IProfileLocalDataSource {
@@ -11,12 +11,13 @@ abstract class IProfileLocalDataSource {
 
 @LazySingleton(as: IProfileLocalDataSource)
 class ProfileLocalDataSource implements IProfileLocalDataSource {
+  static const _profileBoxName = 'profile_db';
   static const _profileKey = 'profile_data';
 
   @override
   Future<ProfileModel?> getProfile() async {
-    final preferences = await SharedPreferences.getInstance();
-    final raw = preferences.getString(_profileKey);
+    final box = await _openBox();
+    final raw = box.get(_profileKey);
     if (raw == null || raw.isEmpty) {
       return null;
     }
@@ -31,7 +32,15 @@ class ProfileLocalDataSource implements IProfileLocalDataSource {
 
   @override
   Future<void> saveProfile(ProfileModel profile) async {
-    final preferences = await SharedPreferences.getInstance();
-    await preferences.setString(_profileKey, jsonEncode(profile.toJson()));
+    final box = await _openBox();
+    await box.put(_profileKey, jsonEncode(profile.toJson()));
+  }
+
+  Future<Box<String>> _openBox() async {
+    if (Hive.isBoxOpen(_profileBoxName)) {
+      return Hive.box<String>(_profileBoxName);
+    }
+
+    return Hive.openBox<String>(_profileBoxName);
   }
 }

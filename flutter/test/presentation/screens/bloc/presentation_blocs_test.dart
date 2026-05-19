@@ -3,7 +3,6 @@ import 'package:flutter_demo/core/models/result.dart';
 import 'package:flutter_demo/domain/entities/login/login_data.dart';
 import 'package:flutter_demo/domain/entities/products/product.dart';
 import 'package:flutter_demo/domain/entities/products/review.dart';
-import 'package:flutter_demo/domain/entities/profile/profile_entity.dart';
 import 'package:flutter_demo/domain/usecases/login_usecase.dart';
 import 'package:flutter_demo/domain/usecases/product_usecase.dart';
 import 'package:flutter_demo/domain/usecases/profile_usecase.dart';

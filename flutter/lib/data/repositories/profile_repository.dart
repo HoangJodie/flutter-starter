@@ -22,13 +22,14 @@ class ProfileRepository implements IProfileRepository {
 
   @override
   Future<Result<ProfileEntity, ApiError>> getProfile() async {
+    final cachedProfile = await _profileLocalDataSource.getProfile();
+    if (cachedProfile != null) {
+      return Success(_mapper.mapToEntity(cachedProfile));
+    }
+
     try {
       final response = await _profileDataSource.getCurrentUserProfile();
       if (!response.status || response.data == null) {
-        final local = await _profileLocalDataSource.getProfile();
-        if (local != null) {
-          return Success(_mapper.mapToEntity(local));
-        }
         return Failure(
           ApiError(response.errorMessage ?? 'Failed to load profile'),
         );
@@ -38,10 +39,6 @@ class ProfileRepository implements IProfileRepository {
       await _profileLocalDataSource.saveProfile(profileData);
       return Success(_mapper.mapToEntity(profileData));
     } catch (error) {
-      final local = await _profileLocalDataSource.getProfile();
-      if (local != null) {
-        return Success(_mapper.mapToEntity(local));
-      }
       return Failure(ApiError(error.toString()));
     }
   }
