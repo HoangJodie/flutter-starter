@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_demo/data/data_sources/login_data_source.dart';
+import 'package:flutter_demo/data/data_sources/order_datasource.dart';
 import 'package:flutter_demo/data/data_sources/product_datasource.dart';
 import 'package:flutter_demo/data/data_sources/profile_data_source.dart';
 import 'package:flutter_demo/data/services/apis/application_service_shared.dart';
 import 'package:flutter_demo/data/services/config/api_config.dart';
+import 'package:flutter_demo/data/services/models/request/create_order_request.dart';
 import 'package:flutter_demo/networking/graphql/graphql_client_interface.dart';
 import 'package:flutter_demo/networking/restful/network_client_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -168,6 +170,71 @@ void main() {
 
       expect(detail.data.name, 'Watch');
       expect(reviews.data.single.rating, 5);
+    });
+  });
+
+  group('OrderDataSource', () {
+    test('gets payment methods and parses response', () async {
+      final client =
+          FakeNetworkClient()
+            ..responses[APIConfig.getPaymentMethods] = {
+              'status': true,
+              'data': ['credit_card', 'paypal'],
+            };
+      final dataSource = OrderDataSource(
+        networkServiceShared: serviceWith(client),
+      );
+
+      final response = await dataSource.getPaymentMethods();
+
+      expect(client.lastUri, APIConfig.getPaymentMethods);
+      expect(response.status, isTrue);
+      expect(response.data, ['credit_card', 'paypal']);
+    });
+
+    test('posts create order request and parses response', () async {
+      final client =
+          FakeNetworkClient()
+            ..responses[APIConfig.createOrder] = {
+              'status': true,
+              'data': {
+                'id': 1,
+                'userId': 3,
+                'items': [
+                  {'productId': 1, 'quantity': 2, 'price': 99.99},
+                ],
+                'totalAmount': 199.98,
+                'shippingAddress': '123 Main St',
+                'paymentMethod': 'credit_card',
+                'status': 'pending',
+              },
+            };
+      final dataSource = OrderDataSource(
+        networkServiceShared: serviceWith(client),
+      );
+
+      final response = await dataSource.createOrder(
+        const CreateOrderRequest(
+          items: [
+            CreateOrderItemRequest(productId: 1, quantity: 2, price: 99.99),
+          ],
+          totalAmount: 199.98,
+          shippingAddress: '123 Main St',
+          paymentMethod: 'credit_card',
+        ),
+      );
+
+      expect(client.lastUri, APIConfig.createOrder);
+      expect(client.lastData, {
+        'items': [
+          {'productId': 1, 'quantity': 2, 'price': 99.99},
+        ],
+        'totalAmount': 199.98,
+        'shippingAddress': '123 Main St',
+        'paymentMethod': 'credit_card',
+      });
+      expect(response.status, isTrue);
+      expect(response.data?.id, 1);
     });
   });
 

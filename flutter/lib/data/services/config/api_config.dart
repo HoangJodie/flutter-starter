@@ -19,6 +19,8 @@ class APIConfig {
   static String getProductReviews(int productId) =>
       '/product/$productId/review';
   static const String getCurrentUserProfile = '/user/';
+  static const String getPaymentMethods = '/order/payment-methods';
+  static const String createOrder = '/order/';
 
   // Other api
 }

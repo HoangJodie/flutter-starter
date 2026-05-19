@@ -1,4 +1,5 @@
 import 'package:flutter_demo/presentation/screens/auth/login_page.dart';
+import 'package:flutter_demo/presentation/screens/checkout/checkout_page.dart';
 import 'package:flutter_demo/presentation/screens/products/product_detail_page.dart';
 import 'package:flutter_demo/presentation/screens/products/products_page.dart';
 import 'package:flutter_demo/presentation/screens/profile/profile_page.dart';
@@ -12,6 +13,7 @@ abstract class AppRouter {
   static const String dashboardRoute = '/dashboard';
   static const String productsRoute = '/products';
   static const String productDetailRoute = '/product-detail';
+  static const String checkoutRoute = '/checkout';
   static const String profileRoute = '/profile';
   static const String testRoute = '/test';
 
@@ -47,6 +49,21 @@ abstract class AppRouter {
         return MaterialPageRoute<dynamic>(
           builder: (context) {
             return ProductDetailPage(productId: productId);
+          },
+        );
+      case AppRouter.checkoutRoute:
+        final arguments = settings.arguments as CheckoutPageArguments?;
+        if (arguments == null) {
+          return MaterialPageRoute(
+            builder:
+                (_) => const Scaffold(
+                  body: Center(child: Text('Missing checkout arguments')),
+                ),
+          );
+        }
+        return MaterialPageRoute<dynamic>(
+          builder: (context) {
+            return CheckoutPage(arguments: arguments);
           },
         );
       case AppRouter.profileRoute:

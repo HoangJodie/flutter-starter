@@ -5,6 +5,8 @@ import 'package:flutter_demo/domain/entities/products/product.dart';
 import 'package:flutter_demo/domain/entities/products/review.dart';
 import 'package:flutter_demo/domain/usecases/product_usecase.dart';
 import 'package:flutter_demo/presentation/config/app_colors.dart';
+import 'package:flutter_demo/presentation/routes/routers.dart';
+import 'package:flutter_demo/presentation/screens/checkout/checkout_page.dart';
 import 'package:flutter_demo/presentation/screens/widgets/common/page_header.dart';
 import 'package:flutter_demo/presentation/screens/widgets/products/product_detail_action_bar.dart';
 import 'package:flutter_demo/presentation/screens/widgets/products/product_detail_content.dart';
@@ -112,13 +114,20 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 right: 0,
                 child: ProductDetailActionBar(
                   onAddToCart: () => _showCartMessage('Added to cart'),
-                  onBuyNow: () => _showCartMessage('Buy now tapped'),
+                  onBuyNow: () => _openCheckout(detail.product),
                 ),
               ),
             ],
           );
         },
       ),
+    );
+  }
+
+  void _openCheckout(ProductEntity product) {
+    Navigator.of(context).pushNamed(
+      AppRouter.checkoutRoute,
+      arguments: CheckoutPageArguments(product: product),
     );
   }
 }

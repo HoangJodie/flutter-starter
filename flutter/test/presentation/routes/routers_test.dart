@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_demo/presentation/routes/routers.dart';
 import 'package:flutter_demo/presentation/screens/auth/login_page.dart';
+import 'package:flutter_demo/presentation/screens/checkout/checkout_page.dart';
 import 'package:flutter_demo/presentation/screens/products/products_page.dart';
 import 'package:flutter_demo/presentation/screens/profile/profile_page.dart';
 import 'package:flutter_demo/presentation/screens/test/test_page.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../fixtures/test_data.dart';
 
 void main() {
   group('AppRouter', () {
@@ -53,6 +56,17 @@ void main() {
         ),
         isA<MaterialPageRoute>(),
       );
+      expect(
+        AppRouter.generateRoute(
+          RouteSettings(
+            name: AppRouter.checkoutRoute,
+            arguments: CheckoutPageArguments(
+              product: TestData.createTestProductEntity(),
+            ),
+          ),
+        ),
+        isA<MaterialPageRoute>(),
+      );
     });
 
     testWidgets('generateRoute builds fallback route', (tester) async {
@@ -66,6 +80,21 @@ void main() {
       );
 
       expect(find.text('No route defined for /missing'), findsOneWidget);
+    });
+
+    testWidgets('generateRoute builds missing checkout arguments fallback', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          onGenerateRoute:
+              (_) => AppRouter.generateRoute(
+                const RouteSettings(name: AppRouter.checkoutRoute),
+              ),
+        ),
+      );
+
+      expect(find.text('Missing checkout arguments'), findsOneWidget);
     });
   });
 }

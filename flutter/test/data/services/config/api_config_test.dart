@@ -9,6 +9,11 @@ void main() {
       expect(APIConfig.getProductReviews(12), '/product/12/review');
     });
 
+    test('exposes order endpoints', () {
+      expect(APIConfig.getPaymentMethods, '/order/payment-methods');
+      expect(APIConfig.createOrder, '/order/');
+    });
+
     test('builds document download endpoints', () {
       expect(
         APIConfig.downloadFile('invoice.pdf'),
